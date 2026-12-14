@@ -1,10 +1,10 @@
 
-import type { TrackId } from '../types/conference';
+import type { ConferenceTrack, TrackId } from '../types/conference';
 
 export const HERO_IMAGE_PATH =
   'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=85';
 
-export const CONFERENCE_TRACKS = [
+export const CONFERENCE_TRACKS: ConferenceTrack[] = [
   {
     id: 'civic',
     number: '01',
@@ -19,7 +19,7 @@ export const CONFERENCE_TRACKS = [
     surfaceTintClass: 'bg-blue-50',
     textAccentClass: 'text-blue-700',
     borderAccentClass: 'border-blue-200',
-    solidAccentClass: 'bg-blue-700',
+    solidBgClass: 'bg-blue-700',
   },
   {
     id: 'climate',
@@ -35,7 +35,7 @@ export const CONFERENCE_TRACKS = [
     surfaceTintClass: 'bg-emerald-50',
     textAccentClass: 'text-emerald-700',
     borderAccentClass: 'border-emerald-200',
-    solidAccentClass: 'bg-emerald-600',
+    solidBgClass: 'bg-emerald-600',
   },
   {
     id: 'digital',
@@ -51,7 +51,7 @@ export const CONFERENCE_TRACKS = [
     surfaceTintClass: 'bg-rose-50',
     textAccentClass: 'text-rose-700',
     borderAccentClass: 'border-rose-200',
-    solidAccentClass: 'bg-rose-600',
+    solidBgClass: 'bg-rose-600',
   },
   {
     id: 'culture',
@@ -67,11 +67,13 @@ export const CONFERENCE_TRACKS = [
     surfaceTintClass: 'bg-amber-50',
     textAccentClass: 'text-amber-700',
     borderAccentClass: 'border-amber-200',
-    solidAccentClass: 'bg-amber-500',
+    solidBgClass: 'bg-amber-500',
   },
-] as const;
+];
 
-export function getTrackById(id: TrackId) {
+export function getTrackById(
+  id: TrackId
+): ConferenceTrack | undefined {
   return CONFERENCE_TRACKS.find((track) => track.id === id);
 }
 
